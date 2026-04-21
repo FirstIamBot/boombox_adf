@@ -1,0 +1,15 @@
+    ESP_LOGI(TAG, "[2.3] Create i2s stream to write data to codec chip");
+    i2s_stream_cfg_t i2s_writer_cfg = I2S_STREAM_CFG_DEFAULT_WITH_PARA(
+        I2S_NUM_1,
+        SAMPLE_RATE,
+        I2S_DATA_BIT_WIDTH_16BIT, //I2S_DATA_BIT_WIDTH_32BIT,
+        AUDIO_STREAM_WRITER
+    );
+#if (ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0))
+    i2s_writer_cfg.std_cfg.clk_cfg.clk_src = I2S_CLK_SRC_APLL;
+
+#else
+    i2s_writer_cfg.i2s_config.use_apll = true;
+#endif
+
+    i2s_stream_writer = i2s_stream_init(&i2s_writer_cfg);
