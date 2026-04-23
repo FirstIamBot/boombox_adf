@@ -357,7 +357,7 @@ void init_http_player( ) {
     i2s_writer_cfg.std_cfg.clk_cfg.clk_src = I2S_CLK_SRC_APLL;
     i2s_writer_cfg.std_cfg.slot_cfg.slot_mode = I2S_SLOT_MODE_STEREO;
     i2s_writer_cfg.std_cfg.slot_cfg.data_bit_width = I2S_DATA_BIT_WIDTH_16BIT; // Битность данных для передачи в I2S увеличивает BCK
-    i2s_writer_cfg.chan_cfg.role =  I2S_ROLE_MASTER; // I2S_ROLE_SLAVE; //
+    i2s_writer_cfg.chan_cfg.role =  I2S_ROLE_MASTER; // I2S в режиме мастера, чтобы он управлял тактированием, что важно для стабильного воспроизведения
 #else
     i2s_writer_cfg.i2s_config.use_apll = true;
 #endif
