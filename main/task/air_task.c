@@ -18,7 +18,6 @@
 #include "filter_resample.h"
 #include "audio_mem.h"
 #include "audio_common.h"
-#include "audio_equalizer.h"
 //=============================================================================================================
 // Test it with patch_init.h or patch_full.h. Do not try load both.
 #include <patch_init.h> // SSB patch for whole SSBRX initialization string
@@ -27,21 +26,21 @@
 #define OSIZE_16 0 // 16 bits
 #define OSIZE_20 1 // 20 bits
 #define OSIZE_24 2 // 24 bits
-#define OSIZE_8 3  // 8 bits
+#define OSIZE_8  3  // 8 bits
 //*******************************************
-#define OMONO_MON0 0 // mono
+#define OMONO_MON0   0 // mono
 #define OMONO_STEREO 1 // stereo
 //*******************************************
-#define OMODE_I2S 0
-#define OMODE_LEFT_JUST 6
+#define OMODE_I2S        0
+#define OMODE_LEFT_JUST  6
 #define OMODE_MSB_SECOND 8
-#define OMODE_MSB_FIRST 12
+#define OMODE_MSB_FIRST  12
 //*******************************************
 #define OFALL_DCLK_RISING 0
 #define OFALL_DCLK_FALING 1
-//*******************************************
+//*********Diginal Audio Setting *********
 #define OSIZE OSIZE_16
-#define OMONO OMONO_MON0
+#define OMONO OMONO_STEREO
 #define OMODE OMODE_I2S
 #define OFALL OFALL_DCLK_RISING
 
@@ -186,7 +185,6 @@ char *rdsTime;
 char *dataRDS;
 static uint8_t statusRDS = 0;
 static uint8_t count = 0;
-static TaskHandle_t s_air_equalizer_task = NULL;
 
 //=============================================================================================================
 
@@ -1212,9 +1210,9 @@ void init_air_player(BoomBox_config_t  *init_air_config)
     );
     i2s_stream_cfg_t i2s_writer_cfg = I2S_STREAM_CFG_DEFAULT_WITH_PARA(
       I2S_NUM_0,
-        SAMPLE_RATE,
-        I2S_DATA_BIT_WIDTH_16BIT, 
-        AUDIO_STREAM_WRITER
+      SAMPLE_RATE,
+      I2S_DATA_BIT_WIDTH_16BIT, 
+      AUDIO_STREAM_WRITER
     );
 #if (ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0))
     i2s_writer_cfg.std_cfg.clk_cfg.sample_rate_hz  = SAMPLE_RATE;
@@ -1223,6 +1221,7 @@ void init_air_player(BoomBox_config_t  *init_air_config)
     i2s_writer_cfg.std_cfg.slot_cfg.slot_mode = I2S_SLOT_MODE_STEREO;
     i2s_writer_cfg.std_cfg.slot_cfg.data_bit_width = I2S_DATA_BIT_WIDTH_16BIT;
     i2s_writer_cfg.chan_cfg.role = I2S_ROLE_MASTER; // I2S в режиме мастера, чтобы он управлял тактированием, что важно для стабильного воспроизведения 
+    
 #else
     i2s_writer_cfg.i2s_config.use_apll = true;
 #endif
