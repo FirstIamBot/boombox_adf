@@ -165,6 +165,62 @@ esp_err_t adau1701_set_voice_volume(int volume);
  */
 esp_err_t adau1701_get_voice_volume(int *volume);
 
+/* -----------------------------------------------------------------------
+ * Program loading
+ * --------------------------------------------------------------------- */
+
+/**
+ * @brief Load DSP program from SPIFFS.
+ *
+ * Reads /spiffs/adau1701.bin and writes it to the ADAU1701 via I2C.
+ * Place the generated adau1701.bin in the spiffs_image/ directory.
+ *
+ * Binary file format:
+ *   Header (8 bytes):
+ *     [0..3] uint32_t magic   = 0x41444131 ('ADA1')
+ *     [4..5] uint16_t version = 0x0001
+ *     [6..7] uint16_t n_recs  — number of I2C write records
+ *   Record (per record):
+ *     [0..1] uint16_t subaddr — ADAU1701 subaddress, big-endian
+ *     [2..3] uint16_t datalen — data byte count
+ *     [4..] uint8_t data[datalen]
+ *
+ * @return ESP_OK on success, ESP_ERR_NOT_FOUND if file absent.
+ */
+esp_err_t adau1701_load_program_from_spiffs(void);
+
+/**
+ * @brief Load DSP program from NVS.
+ *
+ * Reads blob from NVS namespace "adau1701", key "program".
+ * Same binary format as the SPIFFS file.
+ *
+ * @return ESP_OK on success.
+ */
+esp_err_t adau1701_load_program_from_nvs(void);
+
+/**
+ * @brief Save DSP program blob to NVS.
+ *
+ * Persists a program (e.g. received over HTTP/UART) for future boots.
+ * The blob must use the same binary format as the SPIFFS file.
+ *
+ * @param buf  Pointer to the program binary data.
+ * @param len  Length of the data in bytes.
+ * @return ESP_OK on success.
+ */
+esp_err_t adau1701_save_program_to_nvs(const uint8_t *buf, size_t len);
+
+/**
+ * @brief Load DSP program: try SPIFFS first, fall back to NVS.
+ *
+ * Called automatically from adau1701_init(). Can also be called
+ * explicitly to reload the program at runtime.
+ *
+ * @return ESP_OK if program loaded successfully from either source.
+ */
+esp_err_t adau1701_load_program(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -13,6 +13,8 @@ idf_component_register(
         audio_board
         audio_sal
         esp_peripherals
+        nvs_flash
+        spiffs
     PRIV_REQUIRES 
         audio_stream 
         esp_dispatcher 
