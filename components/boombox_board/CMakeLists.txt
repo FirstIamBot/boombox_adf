@@ -2,7 +2,7 @@ idf_component_register(
     SRCS 
         "boombox_board_v1_0/board.c"
         "boombox_board_v1_0/board_pins_config.c"
-        "boombox_codec_driver/new_codec.c"
+        "boombox_codec_driver/adau1701.c"
     INCLUDE_DIRS 
         "boombox_board_v1_0" 
         "boombox_codec_driver"
