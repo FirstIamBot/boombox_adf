@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- *
+ * This software is distributed in the hope that it will be useful,
+ * but is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+ * CONDITIONS OF ANY KIND, without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ * This software may only be used to program products purchased from
+ * Analog Devices for incorporation by you into audio products that
+ * are intended for resale to audio product end users. This software
+ * may not be distributed whole or in any part to third parties.
+ *
+ * Copyright © 2026 Analog Devices, Inc. All rights reserved.
+ */
+-->
+<!--NetList XML file-->
+<NetList>
+    <IC name=" IC 1 " type="DSPSigma100">
+        <Schematic>
+            <Algorithm name="RegReadAlgADCIn1" friendlyname="Auxiliary ADC Input " cell="volume.ADC In2 " location="{X=168, Y=-63.11108} " Growth="0 " GrowthB="0 " FS="48000">
+                <Link pin="O_C189_A0_P1_out" dir="out" link="Link25" />
+            </Algorithm>
+            <Algorithm name="RegReadAlgADCIn2" friendlyname="Auxiliary ADC Input " cell="volume.ADC In1_2 " location="{X=174, Y=150.1714} " Growth="0 " GrowthB="0 " FS="48000">
+                <Link pin="O_C269_A0_P1_out" dir="out" link="Link27" />
+            </Algorithm>
+            <Algorithm name="ICSigma100In1" friendlyname="170x\140x input " cell="Input1 " location="{X=-70, Y=23} " Growth="10 " GrowthB="0 " FS="48000">
+                <Link pin="O_C51_A0_P1_out" dir="out" link="Link18" />
+                <Link pin="O_C51_A0_P2_out" dir="out" link="Link19" />
+                <Link pin="O_C51_A0_P3_out" dir="out" link="Link20" />
+                <Link pin="O_C51_A0_P4_out" dir="out" link="Link21" />
+            </Algorithm>
+            <Algorithm name="stereomux1940ns1" friendlyname="Stereo " cell="Nx2-1 " location="{X=17, Y=31} " Growth="2 " GrowthB="0">
+                <Link pin="I_C84_A0_P3_in" dir="in" link="Link18" />
+                <Link pin="I_C84_A0_P4_in" dir="in" link="Link19" />
+                <Link pin="I_C84_A0_P5_in" dir="in" link="Link20" />
+                <Link pin="I_C84_A0_P6_in" dir="in" link="Link21" />
+                <Link pin="O_C84_A0_P1_out" dir="out" link="Link22" />
+                <Link pin="O_C84_A0_P2_out" dir="out" link="Link23" />
+            </Algorithm>
+            <Algorithm name="DCBlockAlgDoublePrec1" friendlyname="DC Blocking " cell="DCB-R-In " location="{X=108, Y=39.88885} " Growth="0 " GrowthB="0">
+                <Link pin="I_C16_A0_P1_in" dir="in" link="Link22" />
+                <Link pin="O_C16_A0_P2_out" dir="out" link="Link14" />
+            </Algorithm>
+            <Algorithm name="DCBlockAlgDoublePrec2" friendlyname="DC Blocking " cell="DCB-R-In " location="{X=108, Y=39.88885} " Growth="0 " GrowthB="0">
+                <Link pin="I_C16_A1_P1_in" dir="in" link="Link23" />
+                <Link pin="O_C16_A1_P2_out" dir="out" link="Link13" />
+            </Algorithm>
+            <Algorithm name="Gain1940AlgNS3" friendlyname="Gain (no slew) " cell="Gain2 " location="{X=231, Y=29} " Growth="0 " GrowthB="0">
+                <Link pin="I_C90_A1_P1_in" dir="in" link="Link13" />
+                <Link pin="O_C90_A1_P2_out" dir="out" link="Link36" />
+            </Algorithm>
+            <Algorithm name="Gain1940AlgNS2" friendlyname="Gain (no slew) " cell="Gain2 " location="{X=231, Y=29} " Growth="0 " GrowthB="0">
+                <Link pin="I_C90_A0_P1_in" dir="in" link="Link14" />
+                <Link pin="O_C90_A0_P2_out" dir="out" link="Link35" />
+            </Algorithm>
+            <Algorithm name="Gain1940AlgNS6" friendlyname="Gain (no slew) " cell="Crosover.Multiple 1 " location="{X=60, Y=22} " Growth="0 " GrowthB="0">
+                <Link pin="I_C64_A0_P1_in" dir="in" link="Link35" />
+                <Link pin="O_C64_A0_P2_out" dir="out" link="Link12" />
+            </Algorithm>
+            <Algorithm name="Gain1940AlgNS7" friendlyname="Gain (no slew) " cell="Crosover.Multiple 1 " location="{X=60, Y=22} " Growth="0 " GrowthB="0">
+                <Link pin="I_C64_A1_P1_in" dir="in" link="Link36" />
+                <Link pin="O_C64_A1_P2_out" dir="out" link="Link11" />
+            </Algorithm>
+            <Algorithm name="PEQ1Chan1" friendlyname="PEQ1Chan - Double Precision " cell="Crosover.Param EQ1 " location="{X=194, Y=87} " Growth="2 " GrowthB="0">
+                <Link pin="I_C37_A0_P1_in" dir="in" link="Link12" />
+                <Link pin="I_C37_A0_P3_in" dir="in" link="Link11" />
+                <Link pin="O_C37_A0_P2_out" dir="out" link="Link9" />
+                <Link pin="O_C37_A0_P4_out" dir="out" link="Link10" />
+            </Algorithm>
+            <Algorithm name="CrossoverFilter2WayAlgSP1" friendlyname="2-Way Crossover Filter - Single Precision " cell="Crosover.Crossover1 " location="{X=314, Y=-11} " Growth="0 " GrowthB="0">
+                <Link pin="I_C138_A0_P1_in" dir="in" link="Link9" />
+                <Link pin="O_C138_A0_P2_out" dir="out" link="Link7" />
+                <Link pin="O_C138_A0_P3_out" dir="out" link="Link31" />
+            </Algorithm>
+            <Algorithm name="CrossoverFilter2WayAlgSP2" friendlyname="2-Way Crossover Filter - Single Precision " cell="Crosover.Crossover1_2 " location="{X=315, Y=178} " Growth="0 " GrowthB="0">
+                <Link pin="I_C159_A0_P1_in" dir="in" link="Link10" />
+                <Link pin="O_C159_A0_P2_out" dir="out" link="Link8" />
+                <Link pin="O_C159_A0_P3_out" dir="out" link="Link32" />
+            </Algorithm>
+            <Algorithm name="SingleCtrlMixer19401" friendlyname="Signal MixerC " cell="Crosover.Mg1 " location="{X=501, Y=107} " Growth="2 " GrowthB="0">
+                <Link pin="I_C130_A0_P2_in" dir="in" link="Link7" />
+                <Link pin="I_C130_A0_P3_in" dir="in" link="Link8" />
+                <Link pin="O_C130_A0_P1_out" dir="out" link="Link24" />
+            </Algorithm>
+            <Algorithm name="DCBlockAlgDoublePrec3" friendlyname="DC Blocking " cell="volume.DCB-R-In_2 " location="{X=181, Y=322.1595} " Growth="0 " GrowthB="0">
+                <Link pin="I_C227_A0_P1_in" dir="in" link="Link31" />
+                <Link pin="O_C227_A0_P2_out" dir="out" link="Link29" />
+            </Algorithm>
+            <Algorithm name="DCBlockAlgDoublePrec4" friendlyname="DC Blocking " cell="volume.DCB-R-In_2 " location="{X=181, Y=322.1595} " Growth="0 " GrowthB="0">
+                <Link pin="I_C227_A1_P1_in" dir="in" link="Link32" />
+                <Link pin="O_C227_A1_P2_out" dir="out" link="Link30" />
+            </Algorithm>
+            <Algorithm name="ExtSWGainDB2" friendlyname="Ext vol (SW slew) " cell="volume.SW vol 2_2 " location="{X=383, Y=26.5} " Growth="1 " GrowthB="0">
+                <Link pin="I_C198_A0_P1_in" dir="in" link="Link25" />
+                <Link pin="I_C198_A0_P2_in" dir="in" link="Link24" />
+                <Link pin="O_C198_A0_P3_out" dir="out" link="Link0" />
+            </Algorithm>
+            <Algorithm name="ExtSWGainDB1" friendlyname="Ext vol (SW slew) " cell="volume.SW vol 2 " location="{X=501, Y=-16.5} " Growth="1 " GrowthB="0">
+                <Link pin="I_C194_A0_P1_in" dir="in" link="Link25" />
+                <Link pin="I_C194_A0_P2_in" dir="in" link="Link0" />
+                <Link pin="O_C194_A0_P3_out" dir="out" link="Link26" />
+            </Algorithm>
+            <Algorithm name="ExtSWGainDB5" friendlyname="Ext vol (SW slew) " cell="volume. Vol _4 " location="{X=379, Y=291.2238} " Growth="2 " GrowthB="0">
+                <Link pin="I_C253_A0_P1_in" dir="in" link="Link27" />
+                <Link pin="I_C253_A0_P2_in" dir="in" link="Link29" />
+                <Link pin="I_C253_A0_P4_in" dir="in" link="Link30" />
+                <Link pin="O_C253_A0_P3_out" dir="out" link="Link6" />
+                <Link pin="O_C253_A0_P5_out" dir="out" link="Link4" />
+            </Algorithm>
+            <Algorithm name="SingleCtrlMixer19402" friendlyname="Signal MixerC " cell="volume.Mg1_2 " location="{X=378, Y=352} " Growth="2 " GrowthB="0">
+                <Link pin="I_C302_A0_P2_in" dir="in" link="Link29" />
+                <Link pin="I_C302_A0_P3_in" dir="in" link="Link30" />
+                <Link pin="O_C302_A0_P1_out" dir="out" link="Link28" />
+            </Algorithm>
+            <Algorithm name="ExtSWGainDB4" friendlyname="Ext vol (SW slew) " cell="volume. Vol _3 " location="{X=503, Y=264.8025} " Growth="2 " GrowthB="0">
+                <Link pin="I_C244_A0_P1_in" dir="in" link="Link27" />
+                <Link pin="I_C244_A0_P2_in" dir="in" link="Link6" />
+                <Link pin="I_C244_A0_P4_in" dir="in" link="Link4" />
+                <Link pin="O_C244_A0_P3_out" dir="out" link="Link5" />
+                <Link pin="O_C244_A0_P5_out" dir="out" link="Link3" />
+            </Algorithm>
+            <Algorithm name="SignalDetectAlg1" friendlyname="Signal Detection Algorihm " cell="volume.Signal Detection1 " location="{X=386, Y=163.2979} " Growth="1 " GrowthB="0">
+                <Link pin="I_C232_A0_P2_in" dir="in" link="Link28" />
+                <Link pin="O_C232_A0_P1_out" dir="out" link="Link2" />
+            </Algorithm>
+            <Algorithm name="Gain1940AlgNS5" friendlyname="Gain (no slew) " cell="Gain1_3 " location="{X=550, Y=143.8889} " Growth="0 " GrowthB="0">
+                <Link pin="I_C152_A0_P1_in" dir="in" link="Link26" />
+                <Link pin="O_C152_A0_P2_out" dir="out" link="Link16" />
+            </Algorithm>
+            <Algorithm name="ZeroCompareAlg1" friendlyname="ZeroCompare " cell="volume.ZeroComp1_2 " location="{X=497, Y=178.5364} " Growth="1 " GrowthB="0">
+                <Link pin="I_C235_A0_P1_in" dir="in" link="Link2" />
+                <Link pin="O_C235_A0_P2_out" dir="out" link="Link1" />
+            </Algorithm>
+            <Algorithm name="ICSigma100Out3" friendlyname="170x\140x output " cell="Output1_2 " location="{X=692, Y=156.6111} " Growth="0 " GrowthB="0">
+                <Link pin="I_C31_A0_P1_in" dir="in" link="Link16" />
+            </Algorithm>
+            <Algorithm name="ExtSWGainDB3" friendlyname="Ext vol (SW slew) " cell="volume.SW vol 1_5 " location="{X=603, Y=260.8025} " Growth="2 " GrowthB="0">
+                <Link pin="I_C238_A0_P1_in" dir="in" link="Link1" />
+                <Link pin="I_C238_A0_P2_in" dir="in" link="Link5" />
+                <Link pin="I_C238_A0_P4_in" dir="in" link="Link3" />
+                <Link pin="O_C238_A0_P3_out" dir="out" link="Link34" />
+                <Link pin="O_C238_A0_P5_out" dir="out" link="Link33" />
+            </Algorithm>
+            <Algorithm name="Gain1940AlgNS1" friendlyname="Gain (no slew) " cell="Single 2_2 " location="{X=552, Y=-51.88885} " Growth="0 " GrowthB="0">
+                <Link pin="I_C620_A0_P1_in" dir="in" link="Link34" />
+                <Link pin="O_C620_A0_P2_out" dir="out" link="Link15" />
+            </Algorithm>
+            <Algorithm name="Gain1940AlgNS4" friendlyname="Gain (no slew) " cell="Single 2_3 " location="{X=552, Y=216.1111} " Growth="0 " GrowthB="0">
+                <Link pin="I_C6_A0_P1_in" dir="in" link="Link33" />
+                <Link pin="O_C6_A0_P2_out" dir="out" link="Link17" />
+            </Algorithm>
+            <Algorithm name="ICSigma100Out1" friendlyname="170x\140x output " cell="Output1 " location="{X=696, Y=19.88889} " Growth="0 " GrowthB="0">
+                <Link pin="I_C616_A0_P1_in" dir="in" link="Link15" />
+            </Algorithm>
+            <Algorithm name="ICSigma100Out2" friendlyname="170x\140x output " cell="Output2 " location="{X=692, Y=287.889} " Growth="0 " GrowthB="0">
+                <Link pin="I_C618_A0_P1_in" dir="in" link="Link17" />
+            </Algorithm>
+        </Schematic>
+    </IC>
+</NetList>

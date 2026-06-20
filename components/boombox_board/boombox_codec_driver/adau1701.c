@@ -31,7 +31,7 @@ static bool  s_muted = false;
 /* -----------------------------------------------------------------------
  * Program storage configuration
  * --------------------------------------------------------------------- */
-#define ADAU1701_SPIFFS_PATH        "/spiffs/adau1701.bin"
+#define ADAU1701_SPIFFS_PATH        "/spiffs/adau1701/adau1701.bin"
 #define ADAU1701_NVS_NAMESPACE      "adau1701"
 #define ADAU1701_NVS_KEY_PROG       "program"
 #define ADAU1701_NVS_KEY_COUNT      "rec_count"
@@ -280,7 +280,7 @@ static esp_err_t adau1701_replay_program(const uint8_t *buf, size_t buf_len)
 /* -----------------------------------------------------------------------
  * Load ADAU1701 program from SPIFFS file
  *
- * File path: /spiffs/adau1701.bin
+ * File path: /spiffs/adau1701/adau1701.bin
  * Place adau1701.bin in the spiffs_image/ directory before building.
  * --------------------------------------------------------------------- */
 esp_err_t adau1701_load_program_from_spiffs(void)
