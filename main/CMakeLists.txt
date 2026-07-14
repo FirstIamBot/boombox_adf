@@ -10,8 +10,7 @@ FILE(GLOB_RECURSE SOURCES  "app_main.c"
 
 idf_component_register(SRCS ${SOURCES}
                     INCLUDE_DIRS "." 
-                                 "task" 
-                                 "/home/gena/.espressif/esp-adf"
+                                 "task"
                     #EMBED_FILES  "../spiffs_image/www/index.html"  # Добавьте эту строку
                     EMBED_FILES  "../spiffs_image/playlist.pls"  # Добавьте эту строку
                     REQUIRES spiffs esp_wifi nvs_flash bt esp_wifi_manager commons boombox_board gui

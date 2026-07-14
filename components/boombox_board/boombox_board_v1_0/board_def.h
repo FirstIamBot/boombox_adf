@@ -47,7 +47,7 @@
 #define I2S0_WS_IO 15   // WS LRCKL DFS (3 SI4735 / AIR)
 #define I2S0_DO_IO 21   // DO DOUT (1 SI4735 / AIR)
 #define I2S0_DI_IO 4    // DI DIN
-#define I2S0_MCK_IO -1   // 0 MCK (strap pin, keep high on boot)
+#define I2S0_MCK_IO 0   // -1 MCK (strap pin, keep high on boot)
 
 
 #define RESET_PIN CONFIG_RESET_PIN

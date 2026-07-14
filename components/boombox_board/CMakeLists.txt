@@ -26,4 +26,4 @@ idf_build_set_property(COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/boombox_bo
 
 # Link with audio_board component
 idf_component_get_property(audio_board_lib audio_board COMPONENT_LIB)
-target_link_libraries(${COMPONENT_LIB} INTERFACE ${audio_board_lib})
+target_link_libraries(${audio_board_lib} INTERFACE ${COMPONENT_LIB})

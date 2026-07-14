@@ -353,7 +353,7 @@ void init_http_player( ) {
     );
 #if (ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0))
     i2s_writer_cfg.std_cfg.clk_cfg.sample_rate_hz  = HTTP_OUT_SAMPLE_RATE;
-    //i2s_writer_cfg.std_cfg.clk_cfg.mclk_multiple = I2S_MCLK_MULTIPLE_256; // + ADAU1701: PLLMODE1=1, PLLMODE0=0
+    i2s_writer_cfg.std_cfg.clk_cfg.mclk_multiple = I2S_MCLK_MULTIPLE_256; // + ADAU1701: PLLMODE1=1, PLLMODE0=0
     i2s_writer_cfg.std_cfg.clk_cfg.clk_src = I2S_CLK_SRC_APLL;
     i2s_writer_cfg.std_cfg.slot_cfg.slot_mode = I2S_SLOT_MODE_STEREO;
     i2s_writer_cfg.std_cfg.slot_cfg.data_bit_width = I2S_DATA_BIT_WIDTH_16BIT; // Битность данных для передачи в I2S увеличивает BCK

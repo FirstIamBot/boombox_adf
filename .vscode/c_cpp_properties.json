@@ -6,16 +6,16 @@
       "compileCommands": "${config:idf.buildPath}/compile_commands.json",
       "includePath": [
         "${config:idf.espIdfPath}/components/**",
-        "/home/gena/.espressif/esp-adf",
-        "/home/gena/.espressif/esp-adf/components/**",
+        "/home/gena/.espressif/tools/esp-adf",
+        "/home/gena/.espressif/tools/esp-adf/components/**",
         "${config:idf.espAdfPath}/components/**",
         "${workspaceFolder}/**"
       ],
       "browse": {
         "path": [
           "${config:idf.espIdfPath}/components",
-          "/home/gena/.espressif/esp-adf",
-          "/home/gena/.espressif/esp-adf/components/**",
+          "/home/gena/.espressif/tools/esp-adf",
+          "/home/gena/.espressif/tools/esp-adf/components/**",
           "${config:idf.espAdfPath}/components/**",
           "${workspaceFolder}"
         ],
